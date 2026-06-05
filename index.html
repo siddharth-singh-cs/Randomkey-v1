@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RandomKey - Password Generator</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#050816;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* Header */
+
+header{
+    position:fixed;
+    top:20px;
+    left:30px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand img{
+    width:55px;
+    height:55px;
+    object-fit:contain;
+}
+
+.brand h2{
+    font-size:28px;
+    background:linear-gradient(90deg,#2dc5ff,#6b5cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* Main Container */
+
+.container{
+    width:100%;
+    max-width:700px;
+    text-align:center;
+}
+
+/* Welcome */
+
+.welcome{
+    margin-bottom:40px;
+}
+
+.welcome h1{
+    font-size:4rem;
+    margin-bottom:15px;
+    font-weight:800;
+}
+
+.welcome span{
+    background:linear-gradient(90deg,#2dc5ff,#6b5cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.welcome p{
+    color:#a0a8c0;
+    font-size:1.1rem;
+}
+
+/* Card */
+
+.card{
+    background:#0d1324;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 0 35px rgba(61,127,255,0.15);
+}
+
+/* Password Display */
+
+.password-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.password-box input{
+    flex:1;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:#1a2238;
+    color:white;
+    font-size:18px;
+}
+
+.copy-btn{
+    border:none;
+    border-radius:12px;
+    padding:16px 20px;
+    cursor:pointer;
+    background:#2dc5ff;
+    color:white;
+    font-weight:bold;
+}
+
+/* Length */
+
+.length-section{
+    margin-bottom:25px;
+    text-align:left;
+}
+
+.length-section label{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+input[type="range"]{
+    width:100%;
+}
+
+/* Options */
+
+.options{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    text-align:left;
+    margin-bottom:25px;
+}
+
+.option{
+    background:#151d32;
+    padding:12px;
+    border-radius:10px;
+}
+
+/* Button */
+
+.generate-btn{
+    width:100%;
+    border:none;
+    padding:16px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(90deg,#2dc5ff,#6b5cff);
+    transition:.3s;
+}
+
+.generate-btn:hover{
+    transform:translateY(-2px);
+}
+
+.footer{
+    margin-top:25px;
+    color:#8892b0;
+    font-size:14px;
+}
+
+@media(max-width:600px){
+
+    .welcome h1{
+        font-size:2.5rem;
+    }
+
+    .options{
+        grid-template-columns:1fr;
+    }
+
+    .password-box{
+        flex-direction:column;
+    }
+
+    .copy-btn{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <img src="images/randomkey-logo.png" alt="RandomKey Logo">
+        <h2>RandomKey</h2>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome to <span>RandomKey</span></h1>
+        <p>Create strong and secure passwords instantly.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="password-box">
+            <input type="text" id="password" readonly>
+            <button class="copy-btn" onclick="copyPassword()">
+                Copy
+            </button>
+        </div>
+
+        <div class="length-section">
+            <label>
+                <span>Password Length</span>
+                <span id="lengthValue">12</span>
+            </label>
+
+            <input
+                type="range"
+                id="lengthSlider"
+                min="6"
+                max="32"
+                value="12"
+            >
+        </div>
+
+        <div class="options">
+
+            <div class="option">
+                <input type="checkbox" id="uppercase" checked>
+                <label for="uppercase"> Uppercase Letters</label>
+            </div>
+
+            <div class="option">
+                <input type="checkbox" id="lowercase" checked>
+                <label for="lowercase"> Lowercase Letters</label>
+            </div>
+
+            <div class="option">
+                <input type="checkbox" id="numbers" checked>
+                <label for="numbers"> Numbers</label>
+            </div>
+
+            <div class="option">
+                <input type="checkbox" id="symbols" checked>
+                <label for="symbols"> Symbols</label>
+            </div>
+
+        </div>
+
+        <button class="generate-btn" onclick="generatePassword()">
+            Generate Password
+        </button>
+
+        <div class="footer">
+            Strong Passwords. Randomly Generated.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const slider = document.getElementById("lengthSlider");
+const lengthValue = document.getElementById("lengthValue");
+
+slider.addEventListener("input", () => {
+    lengthValue.textContent = slider.value;
+});
+
+function generatePassword(){
+
+    let chars = "";
+
+    if(document.getElementById("uppercase").checked)
+        chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    if(document.getElementById("lowercase").checked)
+        chars += "abcdefghijklmnopqrstuvwxyz";
+
+    if(document.getElementById("numbers").checked)
+        chars += "0123456789";
+
+    if(document.getElementById("symbols").checked)
+        chars += "!@#$%^&*()_+[]{}<>?/";
+
+    if(chars === ""){
+        alert("Select at least one option");
+        return;
+    }
+
+    let password = "";
+    let length = slider.value;
+
+    for(let i=0;i<length;i++){
+        password += chars.charAt(
+            Math.floor(Math.random() * chars.length)
+        );
+    }
+
+    document.getElementById("password").value = password;
+}
+
+function copyPassword(){
+
+    const password = document.getElementById("password");
+
+    navigator.clipboard.writeText(password.value);
+
+    const btn = document.querySelector(".copy-btn");
+
+    btn.innerText = "Copied!";
+
+    setTimeout(()=>{
+        btn.innerText = "Copy";
+    },1500);
+}
+
+generatePassword();
+
+</script>
+
+</body>
+</html>
