@@ -29,6 +29,10 @@ RandomKey/
     └── randomkey-logo.png
 ```
 
+## Note: This is a completely vibe-coded project.
+
+
+
 ## Author
 
 Siddharth singh
